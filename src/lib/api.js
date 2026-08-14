@@ -100,6 +100,13 @@ export const api = {
   revisions: (key) => request(`/api/v1/admin/content/${key}/revisions`),
   restoreRevision: (id) => request(`/api/v1/admin/revisions/${id}/restore`, { method: 'POST' }),
 
+  posts: () => request('/api/v1/admin/posts'),
+  post: (id) => request(`/api/v1/admin/posts/${id}`),
+  createPost: (payload) => request('/api/v1/admin/posts', { method: 'POST', body: payload }),
+  updatePost: (id, payload) => request(`/api/v1/admin/posts/${id}`, { method: 'PUT', body: payload }),
+  deletePost: (id) => request(`/api/v1/admin/posts/${id}`, { method: 'DELETE' }),
+  previewSlug: (title, slug) => request('/api/v1/admin/posts/slug', { method: 'POST', body: { title, slug } }),
+
   media: () => request('/api/v1/admin/media'),
   uploadMedia: (file, alt = '') => {
     const form = new FormData()

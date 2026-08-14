@@ -16,6 +16,11 @@
       <span class="tabbar__label">Pages</span>
     </button>
 
+    <RouterLink class="tabbar__item" to="/posts" @click="sheetOpen = false">
+      <span class="material-symbols-outlined">newspaper</span>
+      <span class="tabbar__label">Blog</span>
+    </RouterLink>
+
     <RouterLink class="tabbar__item" to="/media" @click="sheetOpen = false">
       <span class="material-symbols-outlined">photo_library</span>
       <span class="tabbar__label">Media</span>
@@ -27,11 +32,6 @@
         <span v-if="counters.unread" class="tabbar__dot">{{ counters.unread }}</span>
       </span>
       <span class="tabbar__label">Inbox</span>
-    </RouterLink>
-
-    <RouterLink class="tabbar__item" to="/settings" @click="sheetOpen = false">
-      <span class="material-symbols-outlined">settings</span>
-      <span class="tabbar__label">Settings</span>
     </RouterLink>
   </nav>
 
@@ -53,6 +53,12 @@
           <strong>{{ page.label }}</strong>
           <small>{{ page.description }}</small>
         </span>
+        <span class="material-symbols-outlined sheet__chev">chevron_right</span>
+      </RouterLink>
+
+      <RouterLink class="sheet__row" to="/settings" @click="sheetOpen = false">
+        <span class="material-symbols-outlined">settings</span>
+        <span><strong>Settings</strong><small>Your account and other administrators</small></span>
         <span class="material-symbols-outlined sheet__chev">chevron_right</span>
       </RouterLink>
 

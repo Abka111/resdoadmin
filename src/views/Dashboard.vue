@@ -19,6 +19,12 @@
         <div class="stat__value">{{ overview.pages ?? '—' }}</div>
         <div class="stat__label">Editable pages</div>
       </div>
+      <RouterLink class="card stat" to="/posts" style="text-decoration: none; color: inherit">
+        <div class="stat__value">{{ overview.published_posts ?? '—' }}</div>
+        <div class="stat__label">
+          Published posts<template v-if="draftCount"> · {{ draftCount }} draft</template>
+        </div>
+      </RouterLink>
       <div class="card stat">
         <div class="stat__value">{{ overview.media_count ?? '—' }}</div>
         <div class="stat__label">Uploaded images</div>
@@ -93,12 +99,16 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { api, session, SITE_BASE } from '../lib/api'
 import { schemaState, ensureSchema, refreshCounters } from '../lib/state'
 
 const overview = ref({})
 const error = ref('')
+
+const draftCount = computed(() =>
+  Math.max(0, (overview.value.post_count ?? 0) - (overview.value.published_posts ?? 0))
+)
 
 function formatDate(value) {
   if (!value) return '—'

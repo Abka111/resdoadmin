@@ -9,7 +9,7 @@
     </div>
 
     <nav class="sidebar__nav">
-      <RouterLink class="sidebar__link" to="/" @click="$emit('navigate')">
+      <RouterLink class="sidebar__link" to="/">
         <span class="material-symbols-outlined">dashboard</span> Dashboard
       </RouterLink>
 
@@ -24,14 +24,17 @@
       </RouterLink>
 
       <div class="sidebar__label">Library</div>
-      <RouterLink class="sidebar__link" to="/media" @click="$emit('navigate')">
+      <RouterLink class="sidebar__link" to="/posts">
+        <span class="material-symbols-outlined">newspaper</span> Blog posts
+      </RouterLink>
+      <RouterLink class="sidebar__link" to="/media">
         <span class="material-symbols-outlined">photo_library</span> Media
       </RouterLink>
-      <RouterLink class="sidebar__link" to="/messages" @click="$emit('navigate')">
+      <RouterLink class="sidebar__link" to="/messages">
         <span class="material-symbols-outlined">inbox</span> Messages
         <span v-if="counters.unread" class="sidebar__badge">{{ counters.unread }}</span>
       </RouterLink>
-      <RouterLink class="sidebar__link" to="/settings" @click="$emit('navigate')">
+      <RouterLink class="sidebar__link" to="/settings">
         <span class="material-symbols-outlined">settings</span> Settings
       </RouterLink>
     </nav>
@@ -49,13 +52,14 @@
 </template>
 
 <script setup>
-import { onMounted } from 'vue'
-import { useRouter } from 'vue-router'
+import { onMounted, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import { session, signOut } from '../lib/api'
 import { schemaState, ensureSchema, counters, refreshCounters } from '../lib/state'
 import { notifyError } from '../lib/toast'
 
 const router = useRouter()
+const route = useRoute()
 
 onMounted(async () => {
   try {
@@ -65,6 +69,17 @@ onMounted(async () => {
     notifyError(error)
   }
 })
+
+// If that first fetch failed — the API restarting, a flaky connection — the
+// page list would stay empty until a full reload. Retry quietly on navigation.
+watch(
+  () => route.fullPath,
+  () => {
+    if (!schemaState.loaded && !schemaState.loading) {
+      ensureSchema().catch(() => {})
+    }
+  }
+)
 
 function handleSignOut() {
   signOut()
